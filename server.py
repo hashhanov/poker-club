@@ -75,8 +75,12 @@ class Room:
         if self.state != "BIDDING" or self.players[self.turn_idx]['id'] != pid:
             return False
         rnd = self.schedule[self.round_idx]
-        if not (0 <= amt <= rnd['cards']):
-            return False
+        if rnd['cards'] == 1:
+            if amt not in (0, 3):
+                return False
+        else:
+            if not (0 <= amt <= rnd['cards']):
+                return False
         self.players[self.turn_idx]['bid'] = amt
         self.turn_idx = (self.turn_idx + 1) % 4
         if all(p['bid'] is not None for p in self.players):
@@ -110,10 +114,14 @@ class Room:
             self.state = "PLAYING"
 
     def finish_round(self):
-        rt = self.schedule[self.round_idx]['type']
+        rnd = self.schedule[self.round_idx]
+        rt = rnd['type']
         for p in self.players:
             if rt == 'gold':
                 pts = p['tricks'] * 2
+            elif rnd['cards'] == 1 and p['bid'] == 3:
+                pts = 3 if p['tricks'] == 1 else -3
+                p['streak'] = (p['streak'] + 1) if p['tricks'] == 1 else 0
             elif p['bid'] == 0:
                 pts = 0.5 if p['tricks'] == 0 else p['tricks'] * 0.1
                 p['streak'] = (p['streak'] + 1) if p['tricks'] == 0 else 0
@@ -128,6 +136,7 @@ class Room:
         self.round_idx += 1
         self.dealer_idx = (self.dealer_idx + 1) % 4
         self.start_round()
+
 
     async def broadcast_event(self, payload):
         txt = json.dumps(payload)
@@ -159,15 +168,15 @@ class Room:
             bot = self.players[self.turn_idx]
             if self.state == "BIDDING":
                 rnd = self.schedule[self.round_idx]
-                g = random.randint(0, 4) if rnd['type'] == 'dark' else min(rnd['cards'], sum(1 for c in bot['hand'] if c['suit'] == TRUMP or self.is_joker(c) or c['power'] >= 6))
+                g = random.choice((0, 3)) if rnd['cards'] == 1 else (random.randint(0, 4) if rnd['type'] == 'dark' else min(rnd['cards'], sum(1 for c in bot['hand'] if c['suit'] == TRUMP or self.is_joker(c) or c['power'] >= 6)))
                 self.make_bid(bot['id'], g)
             elif self.state == "PLAYING":
                 c = random.choice([x for x in bot['hand'] if self.valid_move(bot['hand'], x)])
                 played = self.play_card(bot['id'], c['suit'], c['rank'])
                 if played and self.is_joker(played):
-                    await self.broadcast_event({"type": "joker_slam", "name": bot['name']})
+                    await self.broadcast_event({"type": "joker_slam"})
                 elif random.random() < 0.22:
-                    await self.broadcast_event({"type": "chat", "pid": bot['id'], "name": bot['name'], "text": random.choice(["ИЗИ! 😎", "Ну и расклад... 🤬", "Забираю! 👑", "ЛОХ! 🤣"])})
+                    await self.broadcast_event({"type": "chat", "pid": bot['id'], "name": bot['name'], "text": random.choice(["😎", "🤬", "👑", "🤣", "🤡"])})
             if len(self.table) == 4:
                 self.state = "RESOLVING"
                 await self.broadcast()
@@ -236,7 +245,7 @@ async def ws_endpoint(ws: WebSocket, room_id: str, pid: str, name: str):
                 played = room.play_card(pid, msg['suit'], msg['rank'])
                 if played:
                     if room.is_joker(played):
-                        await room.broadcast_event({"type": "joker_slam", "name": name})
+                        await room.broadcast_event({"type": "joker_slam"})
                     if len(room.table) == 4:
                         room.state = "RESOLVING"
                         await room.broadcast()

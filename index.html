@@ -25,40 +25,43 @@
   .theme-red { background: radial-gradient(ellipse at center, #5c1322 0%, #26060d 72%, #120205 100%); }
   .shake-screen { animation: slamShake 0.45s cubic-bezier(.36,.07,.19,.97) both; }
   @keyframes slamShake { 10%, 90% { transform: translate3d(-3px, 2px, 0); } 20%, 80% { transform: translate3d(5px, -3px, 0); } 30%, 50%, 70% { transform: translate3d(-6px, 3px, 0); } 40%, 60% { transform: translate3d(6px, -2px, 0); } }
-  .joker-banner { display: none; position: fixed; top: 38%; left: 50%; transform: translate(-50%, -50%); background: linear-gradient(90deg, transparent, rgba(245,208,97,0.95), transparent); color: #111; font-weight: 900; font-size: 20px; padding: 8px 36px; letter-spacing: 3px; z-index: 150; pointer-events: none; text-transform: uppercase; }
   .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 4px; background: rgba(10, 14, 24, 0.88); border: 1px solid rgba(245,208,97,0.35); padding: 6px 8px; border-radius: 12px; font-size: 11px; }
   .icon-btn { background: rgba(255,255,255,0.08); color: #f5d061; border: 1px solid rgba(245,208,97,0.35); padding: 5px 8px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 11px; }
   .score-btn { background: linear-gradient(180deg, #f5d061, #c59b27); color: #111; border: none; padding: 5px 10px; border-radius: 8px; font-weight: 800; cursor: pointer; font-size: 11px; }
   .exit-btn { background: #e11d48; color: #fff; border: none; padding: 5px 9px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 11px; }
   .wait-btn { background: linear-gradient(180deg, #f5d061, #c59b27); color: #111; border: none; padding: 8px 13px; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 12px; }
   .trump-badge { font-weight: 900; background: #fff; color: #e11d48; padding: 3px 7px; border-radius: 8px; border: 1px solid #f5d061; }
+  .turn-pill { background: linear-gradient(90deg, #f5d061, #d97706); color: #111; font-weight: 900; padding: 3px 10px; border-radius: 20px; font-size: 11px; box-shadow: 0 0 12px rgba(245,208,97,0.6); }
+  .now-tag { background: #f5d061; color: #111; font-size: 9px; font-weight: 900; padding: 1px 6px; border-radius: 6px; text-transform: uppercase; }
   .seat-top { display: flex; justify-content: center; margin-top: 2px; }
   .middle-arena { flex: 1; display: flex; justify-content: space-between; align-items: center; gap: 4px; }
   .player-box { position: relative; background: rgba(10, 14, 24, 0.85); border: 1px solid rgba(255,255,255,0.15); border-radius: 14px; padding: 4px 8px; text-align: center; font-size: 10.5px; min-width: 84px; max-width: 118px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
-  .player-box.active { background: rgba(245,208,97,0.2); transform: scale(1.04); }
+  .player-box.active { background: rgba(245,208,97,0.22); transform: scale(1.04); }
   .player-box.on-fire { box-shadow: 0 0 18px rgba(249,115,22,0.75); border-color: #f97316; }
   .dealer-chip { position: absolute; top: -6px; left: -6px; width: 18px; height: 18px; border-radius: 50%; background: #f5d061; color: #111; font-size: 10px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
   .streak-chip { position: absolute; top: -6px; right: -6px; background: linear-gradient(135deg, #f97316, #dc2626); color: #fff; font-size: 9px; font-weight: 900; padding: 1px 5px; border-radius: 8px; border: 1px solid #fde047; }
-  .chat-bubble { position: absolute; top: -34px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #be123c, #581c87); color: #fff; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 12px; border: 1.5px solid #f5d061; white-space: nowrap; z-index: 45; box-shadow: 0 4px 14px rgba(0,0,0,0.85); animation: popIn 0.3s ease; pointer-events: none; }
+  .chat-bubble { position: absolute; top: -34px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #be123c, #581c87); color: #fff; font-size: 13px; font-weight: 800; padding: 4px 10px; border-radius: 12px; border: 1.5px solid #f5d061; white-space: nowrap; z-index: 45; box-shadow: 0 4px 14px rgba(0,0,0,0.85); animation: popIn 0.3s ease; pointer-events: none; }
   @keyframes popIn { 0% { opacity: 0; transform: translate(-50%, 10px) scale(0.5); } 100% { opacity: 1; transform: translate(-50%, 0) scale(1); } }
-  .center-felt { margin: auto; width: 100%; max-width: 280px; height: 118px; border: 2px solid rgba(245,208,97,0.45); background: rgba(5, 8, 16, 0.55); border-radius: 60px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; padding: 6px; }
-  .cards-row { display: flex; justify-content: center; gap: 4px; }
-  .card { width: clamp(42px, 11.2vw, 60px); height: clamp(62px, 16.2vw, 86px); background: linear-gradient(160deg, #ffffff 0%, #f1ece1 100%); border-radius: 7px; color: #181818; position: relative; display: inline-flex; flex-direction: column; justify-content: space-between; padding: 3px 4px; font-weight: 800; font-size: clamp(10px, 2.8vw, 13px); box-shadow: 0 5px 12px rgba(0,0,0,0.75); user-select: none; transition: transform 0.18s; flex-shrink: 0; }
+  .center-felt { margin: auto; width: 100%; max-width: 310px; height: 138px; border: 2px solid rgba(245,208,97,0.45); background: rgba(5, 8, 16, 0.55); border-radius: 65px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; padding: 6px; }
+  .cards-row { display: flex; justify-content: center; gap: 6px; }
+  .card { width: clamp(50px, 13.5vw, 70px); height: clamp(74px, 19.5vw, 102px); background: linear-gradient(160deg, #ffffff 0%, #f1ece1 100%); border-radius: 8px; color: #181818; position: relative; display: inline-flex; flex-direction: column; justify-content: space-between; padding: 4px 5px; font-weight: 900; font-size: clamp(12px, 3.4vw, 16px); box-shadow: 0 5px 12px rgba(0,0,0,0.75); user-select: none; transition: transform 0.18s; flex-shrink: 0; }
+  .center-felt .card { width: 58px; height: 84px; font-size: 14px; }
   .card.red { color: #dc2626; }
   .card.trump-card { box-shadow: 0 5px 12px rgba(0,0,0,0.75), inset 0 0 0 1.5px rgba(245,208,97,0.75); }
   .card.joker-card { background: linear-gradient(135deg, #fffbeb 0%, #fde047 50%, #eab308 100%); box-shadow: 0 0 18px rgba(250,204,21,0.9); }
   .card.playable { cursor: pointer; border: 2px solid #f5d061; }
-  .card.playable:hover, .card.playable:active { transform: translateY(-14px) scale(1.06) rotate(0deg) !important; z-index: 20; }
+  .card.playable:hover, .card.playable:active { transform: translateY(-16px) scale(1.07) rotate(0deg) !important; z-index: 20; }
   .card.disabled { opacity: 0.42; }
   .card.back { background: repeating-linear-gradient(45deg, #1e293b, #1e293b 4px, #0f172a 4px, #0f172a 8px); border: 1.5px solid #f5d061; }
-  .card-corner { line-height: 1; text-align: center; width: 13px; }
+  .card-corner { line-height: 1; text-align: center; width: 15px; }
   .card-corner.bottom { align-self: flex-end; transform: rotate(180deg); }
-  .card-center { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; font-size: clamp(15px, 4.2vw, 22px); pointer-events: none; }
-  .my-area { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 5px; width: 100%; }
-  .bid-panel { background: rgba(10,14,24,0.94); border: 1px solid #f5d061; padding: 6px 8px; border-radius: 12px; display: inline-flex; flex-direction: column; align-items: center; gap: 5px; font-size: 11px; max-width: 96%; }
-  .bid-btn { padding: 5px 9px; font-size: 12px; font-weight: 900; border: none; border-radius: 6px; background: #f5d061; color: #111; cursor: pointer; }
-  .my-hand { display: flex; justify-content: center; align-items: flex-end; flex-wrap: nowrap; min-height: 72px; width: 100%; padding: 4px 4px 0; }
-  .my-hand .card { margin-left: clamp(-14px, -2.5vw, -6px); transform-origin: bottom center; }
+  .card-center { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; font-size: clamp(18px, 5vw, 26px); pointer-events: none; }
+  .my-area { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; }
+  .bid-panel { background: rgba(10,14,24,0.95); border: 1.5px solid #f5d061; padding: 8px 12px; border-radius: 14px; display: inline-flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13px; z-index: 25; }
+  .bid-btn { min-width: 48px; height: 42px; padding: 0 14px; font-size: 16px; font-weight: 900; border: none; border-radius: 10px; background: linear-gradient(180deg, #f5d061, #c59b27); color: #111; cursor: pointer; }
+  .bid-inp { width: 84px; height: 42px; font-size: 19px; font-weight: 900; border-radius: 10px; border: 2px solid #f5d061; background: #000; color: #f5d061; text-align: center; outline: none; }
+  .my-hand { display: flex; justify-content: center; align-items: flex-end; flex-wrap: nowrap; min-height: 82px; width: 100%; padding: 4px 4px 0; }
+  .my-hand .card { margin-left: clamp(-18px, -3.5vw, -8px); transform-origin: bottom center; }
   .my-hand .card:first-child { margin-left: 0; }
   .chat-btn { position: absolute; bottom: 8px; right: 8px; width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(180deg, #f5d061, #c59b27); border: none; color: #111; font-size: 20px; cursor: pointer; z-index: 30; box-shadow: 0 4px 14px rgba(0,0,0,0.7); }
   .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: 88%; max-width: 340px; background: #0a0e18; border-left: 2px solid #f5d061; padding: 12px; overflow-y: auto; font-size: 12px; z-index: 100; transform: translateX(105%); transition: transform 0.25s ease; display: flex; flex-direction: column; }
@@ -71,22 +74,21 @@
   tr.current-row { background: rgba(245,208,97,0.2); }
   .modal-bg { display: none; position: fixed; inset: 0; background: rgba(4,6,11,0.92); z-index: 200; flex-direction: column; justify-content: center; align-items: center; padding: 16px; text-align: center; }
   .modal-card { background: #101726; border: 2px solid #f5d061; border-radius: 20px; padding: 20px; max-width: 360px; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
-  .quick-tag { background: rgba(255,255,255,0.08); border: 1px solid rgba(245,208,97,0.4); color: #fff; padding: 5px 8px; border-radius: 8px; font-size: 12px; cursor: pointer; }
+  .quick-tag { background: rgba(255,255,255,0.08); border: 1px solid rgba(245,208,97,0.4); color: #fff; padding: 6px 10px; border-radius: 8px; font-size: 18px; cursor: pointer; }
 </style>
 </head>
 <body>
-<div class="joker-banner" id="joker-banner">⚡ JOKER SLAM! ⚡</div>
 <div id="lobby">
   <div style="font-size:18px; letter-spacing:10px; color:#f5d061;">♠ ♥ ♦ ♣</div>
   <div class="brand-title">ASTRAL POKER</div>
   <div class="lobby-card">
     <div class="lobby-profile" onclick="document.getElementById('prof-modal').style.display='flex'">
-      <div class="avatar-circle" id="lobby-av">И</div>
-      <div style="text-align:left; flex:1;"><b style="color:#f5d061;" id="lobby-pname">Игрок</b><div style="font-size:11px; color:#94a3b8;" id="lobby-stats">Игр: 0 | Побед: 0</div></div>
+      <div class="avatar-circle" id="lobby-av">?</div>
+      <div style="text-align:left; flex:1;"><b style="color:#f5d061;" id="lobby-pname">Мой профиль</b><div style="font-size:11px; color:#94a3b8;" id="lobby-stats">Игр: 0 | Побед: 0</div></div>
       <div>⚙️</div>
     </div>
     <input id="inp-name" placeholder="Ваше имя" oninput="syncName()">
-    <input id="inp-room" placeholder="Номер стола (777)" value="777">
+    <input id="inp-room" placeholder="Номер стола">
     <button type="button" class="btn-main" onclick="enterGame()">Войти за стол</button>
     <div id="conn-msg" style="color:#f5d061; font-size:13px; text-align:center;"></div>
   </div>
@@ -94,10 +96,10 @@
 <div class="modal-bg" id="prof-modal">
   <div class="modal-card">
     <h3 style="color:#f5d061;">Профиль и Оформление</h3>
-    <div class="avatar-circle" id="prof-av" style="width:70px; height:70px; font-size:26px;">И</div>
+    <div class="avatar-circle" id="prof-av" style="width:70px; height:70px; font-size:26px;">?</div>
     <label style="background:#f5d061; color:#111; padding:6px 12px; border-radius:8px; font-weight:bold; cursor:pointer; font-size:12px;">📷 Фото<input type="file" accept="image/*" style="display:none;" onchange="upPhoto(this)"></label>
-    <div style="display:flex; gap:5px; flex-wrap:wrap; justify-content:center;"><button type="button" class="quick-tag" onclick="setOpt('neon','gold')">Золото</button><button type="button" class="quick-tag" onclick="setOpt('neon','cyan')">Неон</button><button type="button" class="quick-tag" onclick="setOpt('neon','pink')">Рубин</button><button type="button" class="quick-tag" onclick="setOpt('neon','green')">Изумруд</button></div>
-    <div style="display:flex; gap:5px; flex-wrap:wrap; justify-content:center;"><button type="button" class="quick-tag" onclick="setOpt('theme','astral')">Астрал</button><button type="button" class="quick-tag" onclick="setOpt('theme','emerald')">Изумруд</button><button type="button" class="quick-tag" onclick="setOpt('theme','red')">Бордо</button><button type="button" class="quick-tag" id="snd-btn" onclick="toggleSound()">🔊 Звук: Вкл</button></div>
+    <div style="display:flex; gap:5px; flex-wrap:wrap; justify-content:center;"><button type="button" class="quick-tag" style="font-size:12px;" onclick="setOpt('neon','gold')">Золото</button><button type="button" class="quick-tag" style="font-size:12px;" onclick="setOpt('neon','cyan')">Неон</button><button type="button" class="quick-tag" style="font-size:12px;" onclick="setOpt('neon','pink')">Рубин</button><button type="button" class="quick-tag" style="font-size:12px;" onclick="setOpt('neon','green')">Изумруд</button></div>
+    <div style="display:flex; gap:5px; flex-wrap:wrap; justify-content:center;"><button type="button" class="quick-tag" style="font-size:12px;" onclick="setOpt('theme','astral')">Астрал</button><button type="button" class="quick-tag" style="font-size:12px;" onclick="setOpt('theme','emerald')">Изумруд</button><button type="button" class="quick-tag" style="font-size:12px;" onclick="setOpt('theme','red')">Бордо</button><button type="button" class="quick-tag" style="font-size:12px;" id="snd-btn" onclick="toggleSound()">🔊 Звук: Вкл</button></div>
     <button type="button" class="btn-main" onclick="document.getElementById('prof-modal').style.display='none'">Готово</button>
   </div>
 </div>
@@ -114,7 +116,7 @@
   <div class="top-bar">
     <div style="display:flex; gap:4px;"><button type="button" class="exit-btn" onclick="leaveGame()">←</button><button type="button" class="icon-btn" onclick="document.getElementById('prof-modal').style.display='flex'">⚙️</button></div>
     <div>Кон: <strong id="round-info" style="color:#f5d061;">-</strong></div>
-    <div style="color:#f5d061; font-weight:bold;" id="status-msg">Ждём...</div>
+    <div id="status-msg">Ждём...</div>
     <div style="display:flex; gap:4px; align-items:center;"><div class="trump-badge">&#9829;</div><button type="button" class="score-btn" onclick="openDrawer('score-box')">📊 Очки</button></div>
   </div>
   <div class="seat-top" id="seat-top"></div>
@@ -128,36 +130,36 @@
   <table><thead><tr id="score-head"></tr></thead><tbody id="score-body"></tbody></table>
 </div>
 <div class="drawer" id="chat-box">
-  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><h4 style="color:#f5d061;">ЧАТ И ПРИКОЛЫ</h4><button type="button" class="icon-btn" onclick="closeDrawers()">✕</button></div>
-  <div style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:8px;">
-    <button type="button" class="quick-tag" onclick="sendChat('🖕')">🖕</button><button type="button" class="quick-tag" onclick="sendChat('🤬')">🤬</button><button type="button" class="quick-tag" onclick="sendChat('🤡')">🤡</button><button type="button" class="quick-tag" onclick="sendChat('💩')">💩</button>
-    <button type="button" class="quick-tag" onclick="sendChat('🤣')">🤣</button><button type="button" class="quick-tag" onclick="sendChat('👑')">👑</button><button type="button" class="quick-tag" style="color:#ff5252;font-weight:bold;" onclick="sendChat('FUCK!')">FUCK!</button>
-    <button type="button" class="quick-tag" style="color:#ffd54f;font-weight:bold;" onclick="sendChat('ЛОХ!')">ЛОХ!</button><button type="button" class="quick-tag" style="color:#69f0ae;font-weight:bold;" onclick="sendChat('ИЗИ!')">ИЗИ!</button><button type="button" class="quick-tag" style="color:#ffab40;font-weight:bold;" onclick="sendChat('ДОМОЙ!')">ДОМОЙ!</button>
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><h4 style="color:#f5d061;">ЧАТ ЗА СТОЛОМ</h4><button type="button" class="icon-btn" onclick="closeDrawers()">✕</button></div>
+  <div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-bottom:8px;">
+    <button type="button" class="quick-tag" onclick="sendChat('🖕')">🖕</button><button type="button" class="quick-tag" onclick="sendChat('🤬')">🤬</button><button type="button" class="quick-tag" onclick="sendChat('🤡')">🤡</button><button type="button" class="quick-tag" onclick="sendChat('💩')">💩</button><button type="button" class="quick-tag" onclick="sendChat('🤣')">🤣</button>
+    <button type="button" class="quick-tag" onclick="sendChat('👑')">👑</button><button type="button" class="quick-tag" onclick="sendChat('😎')">😎</button><button type="button" class="quick-tag" onclick="sendChat('😭')">😭</button><button type="button" class="quick-tag" onclick="sendChat('🔥')">🔥</button><button type="button" class="quick-tag" onclick="sendChat('👏')">👏</button>
   </div>
   <div id="chat-log" style="flex:1; overflow-y:auto; background:rgba(0,0,0,0.45); border-radius:10px; padding:8px; display:flex; flex-direction:column; gap:6px; margin-bottom:8px;"></div>
-  <div style="display:flex; gap:5px;"><input id="chat-inp" placeholder="Написать в чат..." style="flex:1; padding:8px; border-radius:8px; border:1px solid #f5d061; background:#000; color:#fff;" onkeydown="if(event.key==='Enter')sendChatInput()"><button type="button" class="score-btn" onclick="sendChatInput()">➤</button></div>
+  <div style="display:flex; gap:5px;"><input id="chat-inp" placeholder="Написать сообщение..." style="flex:1; padding:8px; border-radius:8px; border:1px solid #f5d061; background:#000; color:#fff;" onkeydown="if(event.key==='Enter')sendChatInput()"><button type="button" class="score-btn" onclick="sendChatInput()">➤</button></div>
 </div>
 <script>
 var ws = null, winDone = false, lastData = null;
 var pid = localStorage.getItem("poker_pid") || ("u_" + Math.random().toString(36).substring(2, 10));
 localStorage.setItem("poker_pid", pid);
-var prof = JSON.parse(localStorage.getItem("poker_astral") || '{"name":"Игрок","avatar":"","neon":"gold","theme":"astral","sound":true,"wins":0,"games":0}');
-document.getElementById("inp-name").value = prof.name;
+var prof = JSON.parse(localStorage.getItem("poker_astral_v2") || '{"name":"","avatar":"","neon":"gold","theme":"astral","sound":true,"wins":0,"games":0}');
+document.getElementById("inp-name").value = prof.name || "";
 function playTone(f1, f2, dur, type) {
   if (!prof.sound) return;
   try { var c = new (window.AudioContext || window.webkitAudioContext)(), o = c.createOscillator(), g = c.createGain(); o.type = type || 'triangle'; o.frequency.setValueAtTime(f1, c.currentTime); o.frequency.exponentialRampToValueAtTime(f2, c.currentTime + dur); g.gain.setValueAtTime(0.18, c.currentTime); g.gain.exponentialRampToValueAtTime(0.01, c.currentTime + dur); o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + dur); } catch (e) {}
 }
 function saveProf() {
-  localStorage.setItem("poker_astral", JSON.stringify(prof));
-  document.getElementById("lobby-pname").innerText = prof.name;
+  localStorage.setItem("poker_astral_v2", JSON.stringify(prof));
+  document.getElementById("lobby-pname").innerText = prof.name || "Мой профиль";
   document.getElementById("lobby-stats").innerText = "Игр: " + prof.games + " | Побед: " + prof.wins;
   document.getElementById("table-area").className = "table-area theme-" + (prof.theme || "astral");
   document.getElementById("snd-btn").innerText = prof.sound ? "🔊 Звук: Вкл" : "🔇 Звук: Выкл";
-  [document.getElementById("lobby-av"), document.getElementById("prof-av")].forEach(function(el) { el.className = "avatar-circle neon-" + prof.neon; el.innerHTML = prof.avatar ? '<img src="' + prof.avatar + '">' : prof.name.charAt(0).toUpperCase(); });
+  var letter = (prof.name || "?").charAt(0).toUpperCase();
+  [document.getElementById("lobby-av"), document.getElementById("prof-av")].forEach(function(el) { el.className = "avatar-circle neon-" + prof.neon; el.innerHTML = prof.avatar ? '<img src="' + prof.avatar + '">' : letter; });
   sendAct({ action: "profile", avatar: prof.avatar, neon: prof.neon });
   if (lastData) render(lastData);
 }
-function syncName() { prof.name = document.getElementById("inp-name").value.trim() || "Игрок"; saveProf(); }
+function syncName() { prof.name = document.getElementById("inp-name").value.trim(); saveProf(); }
 function setOpt(k, v) { prof[k] = v; saveProf(); }
 function toggleSound() { prof.sound = !prof.sound; saveProf(); }
 function upPhoto(inp) { var f = inp.files.item(0); if (!f) return; var r = new FileReader(); r.onload = function(e) { var i = new Image(); i.onload = function() { var c = document.createElement("canvas"); c.width = 100; c.height = 100; c.getContext("2d").drawImage(i, 0, 0, 100, 100); prof.avatar = c.toDataURL("image/jpeg", 0.7); saveProf(); }; i.src = e.target.result; }; r.readAsDataURL(f); }
@@ -167,14 +169,17 @@ function closeDrawers() { document.querySelectorAll(".drawer").forEach(function(
 function sendAct(obj) { if (ws && ws.readyState === 1) ws.send(JSON.stringify(obj)); }
 function sendChat(t) { playTone(520, 740, 0.08); sendAct({ action: "chat", text: t }); }
 function sendChatInput() { var inp = document.getElementById("chat-inp"); if (inp.value.trim()) { sendChat(inp.value.trim()); inp.value = ""; } }
-function sendCustomBid(maxC) { var v = parseInt(document.getElementById("dark-bid-inp").value, 10); if (!isNaN(v) && v >= 0 && v <= maxC) { playTone(380, 140, 0.07); sendAct({ action: "bid", amount: v }); } else alert("Введите число от 0 до " + maxC); }
-function triggerJokerSlam(who) {
-  playTone(130, 38, 0.45, 'sawtooth');
-  var t = document.getElementById("table-area"), b = document.getElementById("joker-banner");
-  t.classList.remove("shake-screen"); void t.offsetWidth; t.classList.add("shake-screen");
-  b.innerText = "⚡ JOKER: " + who + " ⚡"; b.style.display = "block";
-  setTimeout(function() { b.style.display = "none"; }, 1400);
+function sendCustomBid(maxC, isOne) {
+  var v = parseInt(document.getElementById("bid-num-inp").value, 10);
+  if (isOne) {
+    if (v === 0 || v === 3) { playTone(380, 140, 0.07); sendAct({ action: "bid", amount: v }); }
+    else alert("На кону по 1 карте можно заказать только 0 или 3!");
+  } else {
+    if (!isNaN(v) && v >= 0 && v <= maxC) { playTone(380, 140, 0.07); sendAct({ action: "bid", amount: v }); }
+    else alert("Введите число от 0 до " + maxC);
+  }
 }
+function triggerJokerSlam() { playTone(130, 38, 0.45, 'sawtooth'); var t = document.getElementById("table-area"); t.classList.remove("shake-screen"); void t.offsetWidth; t.classList.add("shake-screen"); }
 function showChat(msg) {
   playTone(460, 680, 0.09);
   var log = document.getElementById("chat-log"), row = document.createElement("div");
@@ -184,20 +189,23 @@ function showChat(msg) {
   if (box) { var old = box.querySelector(".chat-bubble"); if (old) old.remove(); var b = document.createElement("div"); b.className = "chat-bubble"; b.innerText = msg.text; box.appendChild(b); setTimeout(function() { if (b.parentNode) b.remove(); }, 3200); }
 }
 function enterGame() {
-  playTone(300, 500, 0.1); winDone = false; document.getElementById("win-modal").style.display = "none"; saveProf();
-  var room = encodeURIComponent(document.getElementById("inp-room").value.trim() || "777"), proto = (location.protocol === "https:") ? "wss:" : "ws:";
-  ws = new WebSocket(proto + "//" + location.host + "/ws/" + room + "/" + pid + "/" + encodeURIComponent(prof.name));
-  ws.onopen = function() { document.getElementById("lobby").style.display = "none"; saveProf(); };
-  ws.onmessage = function(e) { var m = JSON.parse(e.data); if (m.type === "error") { document.getElementById("lobby").style.display = "flex"; document.getElementById("conn-msg").innerText = m.msg; } else if (m.type === "chat") showChat(m); else if (m.type === "joker_slam") triggerJokerSlam(m.name); else { lastData = m; render(m); } };
+  var rawName = document.getElementById("inp-name").value.trim(), rawRoom = document.getElementById("inp-room").value.trim();
+  if (!rawName || !rawRoom) { document.getElementById("conn-msg").innerText = "Введите имя и номер стола!"; return; }
+  prof.name = rawName; playTone(300, 500, 0.1); winDone = false; document.getElementById("win-modal").style.display = "none"; saveProf();
+  var proto = (location.protocol === "https:") ? "wss:" : "ws:";
+  ws = new WebSocket(proto + "//" + location.host + "/ws/" + encodeURIComponent(rawRoom) + "/" + pid + "/" + encodeURIComponent(prof.name));
+  ws.onopen = function() { document.getElementById("lobby").style.display = "none"; document.getElementById("conn-msg").innerText = ""; saveProf(); };
+  ws.onmessage = function(e) { var m = JSON.parse(e.data); if (m.type === "error") { document.getElementById("lobby").style.display = "flex"; document.getElementById("conn-msg").innerText = m.msg; } else if (m.type === "chat") showChat(m); else if (m.type === "joker_slam") triggerJokerSlam(); else { lastData = m; render(m); } };
   ws.onclose = function() { document.getElementById("lobby").style.display = "flex"; };
 }
 function leaveGame() { if (ws) { ws.close(); ws = null; } closeDrawers(); document.getElementById("win-modal").style.display = "none"; document.getElementById("lobby").style.display = "flex"; }
-function copyLink() { var r = document.getElementById("inp-room").value.trim() || "777", t = "Заходи в Astral Poker! Ссылка: " + location.origin + " | Стол: " + r; if (navigator.clipboard) navigator.clipboard.writeText(t); alert("Скопировано:\n" + t); }
+function copyLink() { var r = document.getElementById("inp-room").value.trim(), t = "Заходи в Astral Poker! Ссылка: " + location.origin + " | Стол: " + r; if (navigator.clipboard) navigator.clipboard.writeText(t); alert("Скопировано:\n" + t); }
 function pBox(p, tid, rt, did) {
   if (!p) return "";
-  var b = (rt === "gold") ? "—" : (p.bid !== null ? p.bid : "?"), av = p.avatar ? '<img src="' + p.avatar + '">' : p.name.charAt(0).toUpperCase(), act = (p.id === tid) ? ("active neon-" + p.neon) : "", fire = (p.streak >= 2) ? " on-fire" : "";
+  var b = (rt === "gold") ? "—" : (p.bid !== null ? p.bid : "?"), av = p.avatar ? '<img src="' + p.avatar + '">' : (p.name || "?").charAt(0).toUpperCase(), isTurn = (p.id === tid), act = isTurn ? ("active neon-" + p.neon) : "", fire = (p.streak >= 2) ? " on-fire" : "";
   var sTag = (p.streak >= 2) ? '<div class="streak-chip">🔥x' + p.streak + '</div>' : '';
-  return '<div id="pbox-' + p.id + '" class="player-box ' + act + fire + '">' + (p.id === did ? '<div class="dealer-chip">D</div>' : '') + sTag + '<div class="avatar-circle neon-' + p.neon + '">' + av + '</div><div><b>' + p.name + (p.online === false ? ' (вышел)' : '') + '</b></div><div style="color:#94a3b8;">З:' + b + ' В:' + p.tricks + ' <b style="color:#f5d061;">[' + p.score + ']</b></div></div>';
+  var turnTag = isTurn ? '<div class="now-tag">ХОДИТ</div>' : '';
+  return '<div id="pbox-' + p.id + '" class="player-box ' + act + fire + '">' + (p.id === did ? '<div class="dealer-chip">D</div>' : '') + sTag + '<div class="avatar-circle neon-' + p.neon + '">' + av + '</div>' + turnTag + '<div><b>' + p.name + (p.online === false ? ' (вышел)' : '') + '</b></div><div style="color:#94a3b8;">З:' + b + ' В:' + p.tricks + ' <b style="color:#f5d061;">[' + p.score + ']</b></div></div>';
 }
 function cHtml(c, cls, attr) {
   var red = (c.suit === "♥" || c.suit === "♦"), trump = (c.suit === "♥"), jok = (c.suit === "♠" && c.rank === "7");
@@ -207,23 +215,26 @@ function cHtml(c, cls, attr) {
 function render(d) {
   var tp = d.players.find(function(p) { return p.id === d.turn_id; }), types = { normal: "Обычн.", dark: "Тёмный", gold: "Золотой x2", finished: "Финал" };
   document.getElementById("round-info").innerText = Math.min(d.round_idx + 1, d.schedule.length) + "/" + d.schedule.length + " (" + types[d.round_type] + ")";
-  document.getElementById("status-msg").innerText = d.state === "WAITING" ? "Ждём: " + d.players.length + "/4" : (d.state === "BIDDING" ? "Заказ: " + (tp ? tp.name : "") : (d.state === "PLAYING" ? "Ход: " + (tp ? tp.name : "") : "Финал!"));
+  var stEl = document.getElementById("status-msg");
+  if (d.state === "WAITING") stEl.innerHTML = "Ждём: " + d.players.length + "/4";
+  else if (d.state === "BIDDING") stEl.innerHTML = '<span class="turn-pill">ЗАКАЗ: ' + (tp ? tp.name : "") + '</span>';
+  else if (d.state === "PLAYING") stEl.innerHTML = '<span class="turn-pill">ХОД: ' + (tp ? tp.name : "") + '</span>';
+  else stEl.innerHTML = "Финал!";
   var mi = Math.max(0, d.players.findIndex(function(p) { return p.id === d.my_id; })), tot = d.players.length;
   document.getElementById("seat-bottom").innerHTML = tot > 0 ? pBox(d.players[mi], d.turn_id, d.round_type, d.dealer_id) : "";
   document.getElementById("seat-left").innerHTML = tot > 1 ? pBox(d.players[(mi + 1) % tot], d.turn_id, d.round_type, d.dealer_id) : "";
   document.getElementById("seat-top").innerHTML = tot > 2 ? pBox(d.players[(mi + 2) % tot], d.turn_id, d.round_type, d.dealer_id) : "";
   document.getElementById("seat-right").innerHTML = tot > 3 ? pBox(d.players[(mi + 3) % tot], d.turn_id, d.round_type, d.dealer_id) : "";
   var ce = document.getElementById("center-table");
-  if (d.state === "WAITING") ce.innerHTML = '<div style="font-size:12px;">Стол <b style="color:#f5d061;">№' + (document.getElementById("inp-room").value.trim() || "777") + '</b> • ' + tot + '/4</div><div style="display:flex;gap:6px;"><button type="button" class="wait-btn" onclick="copyLink()">📋 Ссылка</button><button type="button" class="wait-btn" style="background:rgba(255,255,255,0.15);color:#fff;" onclick="sendAct({action:\'fill_bots\'})">+ Боты</button></div>';
+  if (d.state === "WAITING") ce.innerHTML = '<div style="font-size:12px;">Стол <b style="color:#f5d061;">№' + document.getElementById("inp-room").value.trim() + '</b> • ' + tot + '/4</div><div style="display:flex;gap:6px;"><button type="button" class="wait-btn" onclick="copyLink()">📋 Ссылка</button><button type="button" class="wait-btn" style="background:rgba(255,255,255,0.15);color:#fff;" onclick="sendAct({action:\'fill_bots\'})">+ Боты</button></div>';
   else if (d.has_offline) ce.innerHTML = '<div style="font-size:12px;color:#f43f5e;">Игрок вышел</div><button type="button" class="wait-btn" onclick="sendAct({action:\'replace_offline\'})">🤖 На бота</button>';
   else ce.innerHTML = '<div class="cards-row">' + d.table.map(function(it) { var pl = d.players.find(function(p) { return p.id === it.pid; }); return '<div style="text-align:center;">' + cHtml(it.card, "", "") + '<div style="font-size:10px;">' + (pl ? pl.name : "") + '</div></div>'; }).join("") + '</div>';
   var bb = document.getElementById("bid-box");
   if (d.state === "BIDDING" && d.turn_id === d.my_id) {
-    var sumB = d.players.reduce(function(s, p) { return s + (p.bid || 0); }, 0), bs = "";
-    var diff = sumB - d.max_cards, mood = (diff > 0) ? ("🔥 перебор +" + diff) : (diff < 0 ? ("🧊 недобор " + diff) : "⚖️ ровно");
-    for (var b = 0; b <= d.max_cards; b++) bs += '<button type="button" class="bid-btn" onclick="playTone(380,140,0.07);sendAct({action:\'bid\',amount:' + b + '})">' + b + '</button>';
-    var inpBox = (d.round_type === "dark") ? '<div style="display:flex;gap:4px;align-items:center;"><span>Число:</span><input id="dark-bid-inp" type="number" min="0" max="' + d.max_cards + '" placeholder="0-' + d.max_cards + '" style="width:56px;padding:4px;border-radius:6px;border:1px solid #f5d061;background:#000;color:#fff;text-align:center;"><button type="button" class="bid-btn" onclick="sendCustomBid(' + d.max_cards + ')">ОК</button><button type="button" class="bid-btn" style="background:#38bdf8;" onclick="playTone(500,200,0.08);sendAct({action:\'bid\',amount:Math.floor(Math.random()*(' + (d.max_cards + 1) + '))})">🎲 На удачу</button></div>' : '';
-    bb.innerHTML = '<div class="bid-panel"><div>' + (d.round_type === "dark" ? "🌑 Тёмный" : "Заказ") + ' • Стол: <b>' + sumB + '/' + d.max_cards + '</b> (' + mood + ')</div><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:4px;">' + bs + '</div>' + inpBox + '</div>';
+    var sumB = d.players.reduce(function(s, p) { return s + (p.bid || 0); }, 0);
+    var isOne = (d.max_cards === 1);
+    var title = d.round_type === "dark" ? "🌑 Тёмный заказ" : "Ваш заказ";
+    bb.innerHTML = '<div class="bid-panel"><div>' + title + ' • Стол: <b>' + sumB + '/' + d.max_cards + '</b></div><div style="display:flex;gap:8px;align-items:center;"><input id="bid-num-inp" class="bid-inp" type="number" inputmode="numeric" pattern="[0-9]*" onkeydown="if(event.key===\'Enter\')sendCustomBid(' + d.max_cards + ',' + isOne + ')"><button type="button" class="bid-btn" onclick="sendCustomBid(' + d.max_cards + ',' + isOne + ')">ОК</button></div></div>';
   } else bb.innerHTML = "";
   var n = d.my_hand.length, midIdx = (n - 1) / 2;
   document.getElementById("my-hand").innerHTML = d.my_hand.map(function(c, idx) {
