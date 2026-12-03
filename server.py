@@ -1,10 +1,14 @@
 import random, asyncio, json, os
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.responses import HTMLResponse
+from fastapi.staticfiles import StaticFiles
 import uvicorn
 
 app = FastAPI()
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+os.makedirs(os.path.join(BASE_DIR, "static", "cards"), exist_ok=True)
+app.mount("/static", StaticFiles(directory=os.path.join(BASE_DIR, "static")), name="static")
+
 SUITS, RANKS, TRUMP = ['♠', '♥', '♦', '♣'], ['6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'], '♥'
 FULL_SCHEDULE = (
     [{'cards': 1, 'type': 'normal', 'label': '1'}] * 4 +
@@ -29,7 +33,7 @@ class Room:
 
     def add_player(self, pid, name, ws=None, is_bot=False, avatar="", neon="gold"):
         if len(self.players) < 4:
-            self.players.append({"id": pid, "name": name, "is_bot": is_bot, "online": True, "avatar": avatar, "neon": neon, "hand": [], "bid": None, "tricks": 0, "score": 0, "streak": 0, "history": []})
+            self.players.append({"id": pid, "name": name, "is_bot": is_bot, "online": True, "mic": False, "avatar": avatar, "neon": neon, "hand": [], "bid": None, "tricks": 0, "score": 0, "streak": 0, "history": []})
             if ws:
                 self.connections[pid] = ws
 
@@ -71,6 +75,7 @@ class Room:
         if any(c['suit'] == TRUMP for c in hand):
             return card['suit'] == TRUMP
         return True
+
     def make_bid(self, pid, amt):
         if self.state != "BIDDING" or self.players[self.turn_idx]['id'] != pid:
             return False
@@ -78,15 +83,13 @@ class Room:
         if rnd['cards'] == 1:
             if amt not in (0, 3):
                 return False
-        else:
-            if not (0 <= amt <= rnd['cards']):
-                return False
+        elif not (0 <= amt <= rnd['cards']):
+            return False
         self.players[self.turn_idx]['bid'] = amt
         self.turn_idx = (self.turn_idx + 1) % 4
         if all(p['bid'] is not None for p in self.players):
             self.state, self.turn_idx = "PLAYING", (self.dealer_idx + 1) % 4
         return True
-
     def play_card(self, pid, suit, rank):
         if self.state != "PLAYING" or self.players[self.turn_idx]['id'] != pid:
             return None
@@ -137,12 +140,21 @@ class Room:
         self.dealer_idx = (self.dealer_idx + 1) % 4
         self.start_round()
 
-
-    async def broadcast_event(self, payload):
+    async def broadcast_event(self, payload, skip_pid=None):
         txt = json.dumps(payload)
-        for ws in list(self.connections.values()):
+        for pid, ws in list(self.connections.items()):
+            if pid == skip_pid:
+                continue
             try:
                 await ws.send_text(txt)
+            except Exception:
+                pass
+
+    async def send_to(self, target_pid, payload):
+        ws = self.connections.get(target_pid)
+        if ws:
+            try:
+                await ws.send_text(json.dumps(payload))
             except Exception:
                 pass
 
@@ -156,7 +168,7 @@ class Room:
                 continue
             hide = (rnd and rnd['type'] == 'dark' and self.state == 'BIDDING')
             hand = [{"suit": c['suit'], "rank": c['rank'], "playable": (self.state == 'PLAYING' and self.players[self.turn_idx]['id'] == pid and self.valid_move(me['hand'], c))} for c in me['hand']]
-            data = {"type": "state", "state": self.state, "round_idx": self.round_idx, "schedule": [r['label'] for r in self.schedule], "round_type": rnd['type'] if rnd else 'finished', "max_cards": rnd['cards'] if rnd else 0, "turn_id": self.players[self.turn_idx]['id'] if self.players else None, "dealer_id": did, "my_id": pid, "hide_cards": hide, "my_hand": hand, "table": self.table, "has_offline": has_off, "players": [{"id": p['id'], "name": p['name'], "online": p['online'], "avatar": p['avatar'], "neon": p['neon'], "bid": p['bid'], "tricks": p['tricks'], "score": p['score'], "streak": p['streak'], "history": p['history']} for p in self.players]}
+            data = {"type": "state", "state": self.state, "round_idx": self.round_idx, "schedule": [r['label'] for r in self.schedule], "round_type": rnd['type'] if rnd else 'finished', "max_cards": rnd['cards'] if rnd else 0, "turn_id": self.players[self.turn_idx]['id'] if self.players else None, "dealer_id": did, "my_id": pid, "hide_cards": hide, "my_hand": hand, "table": self.table, "has_offline": has_off, "players": [{"id": p['id'], "name": p['name'], "online": p['online'], "mic": p.get('mic', False), "avatar": p['avatar'], "neon": p['neon'], "bid": p['bid'], "tricks": p['tricks'], "score": p['score'], "streak": p['streak'], "history": p['history']} for p in self.players]}
             try:
                 await ws.send_text(json.dumps(data))
             except Exception:
@@ -183,13 +195,43 @@ class Room:
                 await asyncio.sleep(1.0)
                 self.resolve_trick()
             await self.broadcast()
+rooms, lobby_users = {}, {}
 
-rooms = {}
+async def broadcast_lobby():
+    users = [{"id": k, "name": v["name"], "room": v["room"], "avatar": v["avatar"]} for k, v in lobby_users.items()]
+    txt = json.dumps({"type": "lobby_list", "users": users})
+    for v in list(lobby_users.values()):
+        try:
+            await v["ws"].send_text(txt)
+        except Exception:
+            pass
 
 @app.get("/")
 async def index():
     with open(os.path.join(BASE_DIR, "index.html"), "r", encoding="utf-8") as f:
         return HTMLResponse(f.read())
+
+@app.websocket("/lobby/{pid}")
+async def lobby_endpoint(ws: WebSocket, pid: str):
+    await ws.accept()
+    lobby_users[pid] = {"ws": ws, "name": "Гость", "room": "", "avatar": ""}
+    await broadcast_lobby()
+    try:
+        while True:
+            msg = json.loads(await ws.receive_text())
+            act = msg.get("action")
+            if act == "status":
+                lobby_users[pid]["name"] = msg.get("name") or "Гость"
+                lobby_users[pid]["room"] = msg.get("room", "")
+                lobby_users[pid]["avatar"] = msg.get("avatar", "")
+                await broadcast_lobby()
+            elif act == "invite":
+                target = lobby_users.get(msg.get("to"))
+                if target:
+                    await target["ws"].send_text(json.dumps({"type": "invite", "from_name": lobby_users[pid]["name"], "room": msg.get("room")}))
+    except WebSocketDisconnect:
+        lobby_users.pop(pid, None)
+        await broadcast_lobby()
 
 @app.websocket("/ws/{room_id}/{pid}/{name}")
 async def ws_endpoint(ws: WebSocket, room_id: str, pid: str, name: str):
@@ -211,6 +253,7 @@ async def ws_endpoint(ws: WebSocket, room_id: str, pid: str, name: str):
         await ws.close()
         return
     await room.broadcast()
+    await room.broadcast_event({"type": "rtc_join", "pid": pid}, skip_pid=pid)
     asyncio.create_task(room.run_bots())
     try:
         while True:
@@ -221,6 +264,13 @@ async def ws_endpoint(ws: WebSocket, room_id: str, pid: str, name: str):
                 if me:
                     me['avatar'], me['neon'] = msg.get('avatar', ''), msg.get('neon', 'gold')
                     await room.broadcast()
+            elif act == 'mic':
+                me = next((p for p in room.players if p['id'] == pid), None)
+                if me:
+                    me['mic'] = bool(msg.get('on'))
+                    await room.broadcast()
+            elif act == 'rtc':
+                await room.send_to(msg.get('to'), {"type": "rtc", "from": pid, "signal": msg.get('signal')})
             elif act == 'chat':
                 await room.broadcast_event({"type": "chat", "pid": pid, "name": name, "text": str(msg.get('text', ''))[:60]})
             elif act == 'fill_bots' and room.state == "WAITING":
@@ -257,7 +307,7 @@ async def ws_endpoint(ws: WebSocket, room_id: str, pid: str, name: str):
         room.connections.pop(pid, None)
         p = next((x for x in room.players if x['id'] == pid), None)
         if p:
-            p['online'] = False
+            p['online'], p['mic'] = False, False
         if not room.connections:
             rooms.pop(room_id, None)
         else:
